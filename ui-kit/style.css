@@ -279,3 +279,510 @@ h3 {
         margin-bottom: 10px;
     }
 }
+
+/* ==================================================
+   ACTIVIDAD 6 - DISEÑO ADAPTABLE Y LAYOUT
+   Integración del UI Kit en las páginas del sistema
+================================================== */
+
+/* 8. ESTRUCTURA GENERAL DEL SITIO */
+
+body {
+    padding: 0;
+}
+
+body>header,
+body>nav,
+body>main,
+body>footer {
+    width: 100%;
+}
+
+body>header {
+    background-color: var(--color-blanco);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+body>header img {
+    max-width: 150px;
+    height: auto;
+}
+
+body>header h1 {
+    margin-bottom: 10px;
+}
+
+body>nav {
+    background-color: var(--color-primario);
+    padding: 12px 20px;
+}
+
+body>main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+body>footer {
+    background-color: var(--color-blanco);
+    padding: 25px;
+    text-align: center;
+}
+
+body>footer a {
+    color: var(--color-primario);
+}
+
+
+/* 9. NAVEGACION CON FLEXBOX */
+
+body>nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body>nav li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body>nav a {
+    display: inline-block;
+    width: auto;
+    padding: 10px 22px;
+    background-color: #1e40af;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+body>nav a:hover {
+    background-color: #1e3a8a;
+}
+
+body>nav a[aria-current="page"] {
+    background-color: #ffffff;
+    color: #1e40af;
+}
+
+body>nav a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+
+/* 10. SECCIONES PRINCIPALES */
+
+body>main>section,
+body>main>aside {
+    background-color: var(--color-blanco);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+}
+
+body>main h2 {
+    margin-top: 0;
+}
+
+
+/* 11. TARJETAS DEL DASHBOARD Y SEGUIMIENTO */
+
+.grid-contenido {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.grid-contenido>article {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+}
+
+.grid-contenido>article h3 {
+    margin-top: 0;
+}
+
+
+/* 12. FORMULARIO DE RESCATE */
+
+.formulario-rescate {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formulario-rescate fieldset {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+}
+
+.formulario-rescate legend {
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.formulario-rescate input:not([type="radio"]):not([type="checkbox"]),
+.formulario-rescate select,
+.formulario-rescate textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font: inherit;
+}
+
+.formulario-rescate input:focus,
+.formulario-rescate select:focus,
+.formulario-rescate textarea:focus {
+    outline: 2px solid var(--color-primario);
+    box-shadow: var(--sombra-focus);
+}
+
+.formulario-rescate button {
+    padding: 12px 20px;
+    margin: 5px;
+}
+
+
+/* 13. TABLA DE RESCATES */
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-responsive table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabla-responsive th,
+.tabla-responsive td {
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    text-align: left;
+}
+
+.tabla-responsive thead {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.tabla-responsive tbody tr:nth-child(even) {
+    background-color: var(--color-fondo);
+}
+
+
+/* 14. DISEÑO RESPONSIVE PARA TABLETAS */
+
+@media (max-width: 900px) {
+    .grid-contenido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body>main {
+        padding: 0 15px;
+    }
+}
+
+
+/* 15. DISEÑO RESPONSIVE PARA CELULARES */
+
+@media (max-width: 767px) {
+    body>header {
+        padding: 20px 12px;
+    }
+
+    body>header h1 {
+        font-size: 24px;
+    }
+
+    body>nav a {
+        text-align: center;
+    }
+
+    body>main {
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    body>main>section,
+    body>main>aside {
+        padding: 16px;
+    }
+
+    .grid-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-rescate fieldset {
+        padding: 12px;
+    }
+
+    .formulario-rescate button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* ==================================================
+   16. MEJORAS VISUALES DEL DASHBOARD
+================================================== */
+
+/* Mensaje de bienvenida */
+section[aria-labelledby="bienvenida"] {
+    border-left: 5px solid var(--color-primario);
+    background-color: #eff6ff;
+}
+
+section[aria-labelledby="bienvenida"] h2 {
+    color: #1e40af;
+}
+
+/* Proceso de atencion */
+section[aria-labelledby="proceso-atencion"] ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding-left: 25px;
+}
+
+section[aria-labelledby="proceso-atencion"] li {
+    padding: 12px;
+    background-color: #eff6ff;
+    border-radius: var(--radio-borde);
+    border-left: 4px solid var(--color-primario);
+}
+
+/* Recomendacion importante */
+aside[aria-labelledby="recomendacion"] {
+    background-color: #fffbeb;
+    border-left: 5px solid var(--color-advertencia);
+}
+
+aside[aria-labelledby="recomendacion"] h2 {
+    color: #92400e;
+}
+
+/* Adaptacion para celulares */
+@media (max-width: 767px) {
+    section[aria-labelledby="proceso-atencion"] ol {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================================
+   17. MEJORAS DEL FORMULARIO DE RESCATE
+================================================== */
+
+/* Mensaje informativo */
+.mensaje-informativo {
+    background-color: #eff6ff;
+    border-left: 5px solid var(--color-primario);
+}
+
+.mensaje-informativo h2 {
+    color: #1e40af;
+}
+
+/* Campos del formulario */
+.formulario-rescate label {
+    font-weight: bold;
+}
+
+.formulario-rescate fieldset {
+    background-color: #fafafa;
+    margin: 0;
+}
+
+.formulario-rescate legend {
+    color: var(--color-primario);
+}
+
+/* Opciones de urgencia */
+.opciones-urgencia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.opcion-urgencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.opcion-urgencia input {
+    width: auto;
+    accent-color: var(--color-primario);
+}
+
+/* Confirmacion */
+.confirmacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.confirmacion input {
+    width: auto;
+    margin-top: 6px;
+}
+
+/* Botones del formulario */
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.acciones-formulario .btn {
+    margin: 0;
+}
+
+/* Adaptacion a celulares */
+@media (max-width: 767px) {
+    .opciones-urgencia {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acciones-formulario {
+        flex-direction: column;
+    }
+
+    .acciones-formulario .btn {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   18. MEJORAS DE LA PAGINA DE RESCATES
+================================================== */
+
+/* Tabla de casos */
+.tabla-responsive {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-blanco);
+}
+
+.tabla-responsive table {
+    font-size: 14px;
+}
+
+.tabla-responsive caption {
+    padding: 15px;
+    font-weight: bold;
+    color: var(--color-texto);
+    text-align: left;
+}
+
+.tabla-responsive tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+/* Accesibilidad de la tabla */
+.tabla-responsive:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 3px;
+}
+
+/* Tarjetas de seguimiento */
+section[aria-labelledby="estados-seguimiento"] .grid-contenido>article {
+    border-top: 4px solid var(--color-primario);
+    background-color: #eff6ff;
+}
+
+/* Seccion de adopcion responsable */
+.seccion-adopcion {
+    background-color: #f0fdf4;
+    border-left: 5px solid var(--color-exito);
+}
+
+.seccion-adopcion h2 {
+    color: #166534;
+}
+
+/* Lista de compromisos */
+.lista-compromisos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-left: 25px;
+}
+
+.lista-compromisos li {
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: var(--radio-borde);
+}
+
+/* Seccion para registrar nuevos casos */
+.seccion-nuevo-caso {
+    background-color: #eff6ff;
+    border-left: 5px solid var(--color-primario);
+}
+
+.seccion-nuevo-caso h2 {
+    color: #1e40af;
+}
+
+/* ==================================================
+   19. ADAPTACION RESPONSIVE DE RESCATES
+================================================== */
+
+@media (max-width: 900px) {
+    .lista-compromisos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+
+    /* Tabla desplazable horizontalmente */
+    .tabla-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabla-responsive table {
+        min-width: 650px;
+    }
+
+    /* Lista de compromisos */
+    .lista-compromisos {
+        grid-template-columns: 1fr;
+    }
+
+    /* Boton de registro */
+    .seccion-nuevo-caso .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
