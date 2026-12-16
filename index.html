@@ -1,26 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-    <meta
-        name="description"
-        content="Sistema para el control de rescates y adopciones de animales."
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema para el control de rescates y adopciones de animales.">
     <title>Inicio | Rescate y Adopción Animal</title>
+    <!-- Estilos del UI Kit y diseño responsive -->
+    <link rel="stylesheet" href="ui-kit/style.css">
 </head>
 
 <body>
     <header>
-        <img
-            src="assets/img/logo-rescate-adopcion.png"
-            alt="Logotipo de Rescate y Adopción Animal"
-            width="150"
-            height="150"
-        >
+        <img src="assets/img/logo-rescate-adopcion.png" alt="Logotipo de Rescate y Adopción Animal" width="150"
+            height="150">
 
         <h1>Rescate y Adopción Animal</h1>
 
@@ -70,43 +63,46 @@
         <section aria-labelledby="resumen-refugio">
             <h2 id="resumen-refugio">Resumen del refugio</h2>
 
-            <article>
-                <h3>Casos en evaluación</h3>
+            <div class="grid-contenido">
 
-                <p>
-                    Existen reportes que requieren una revisión
-                    inicial para determinar el tipo de asistencia
-                    que necesita cada animal.
-                </p>
+                <article>
+                    <h3>Casos en evaluación</h3>
 
-                <a href="rescates.html">
-                    Consultar los casos registrados
-                </a>
-            </article>
+                    <p>
+                        Existen reportes que requieren una revisión
+                        inicial para determinar el tipo de asistencia
+                        que necesita cada animal.
+                    </p>
 
-            <article>
-                <h3>Atención prioritaria</h3>
+                    <a href="rescates.html" class="btn btn-primario">
+                        Consultar los casos registrados
+                    </a>
+                </article>
 
-                <p>
-                    Los casos con urgencia médica alta deben ser
-                    identificados para facilitar una respuesta
-                    oportuna.
-                </p>
+                <article>
+                    <h3>Atención prioritaria</h3>
 
-                <a href="reportar.html">
-                    Registrar un caso urgente
-                </a>
-            </article>
+                    <p>
+                        Los casos con urgencia médica alta deben ser
+                        identificados para facilitar una respuesta
+                        oportuna.
+                    </p>
 
-            <article>
-                <h3>Adopción responsable</h3>
+                    <a href="reportar.html" class="btn btn-secundario">
+                        Registrar un caso urgente
+                    </a>
+                </article>
 
-                <p>
-                    Los animales que concluyen su recuperación
-                    pueden iniciar un proceso de adopción con
-                    seguimiento y compromiso familiar.
-                </p>
-            </article>
+                <article>
+                    <h3>Adopción responsable</h3>
+
+                    <p>
+                        Los animales que concluyen su recuperación
+                        pueden iniciar un proceso de adopción con
+                        seguimiento y compromiso familiar.
+                    </p>
+                </article>
+            </div>
         </section>
 
         <section aria-labelledby="proceso-atencion">
@@ -137,38 +133,40 @@
 
         <section aria-labelledby="acciones">
             <h2 id="acciones">Acciones disponibles</h2>
+            <div class="grid-contenido">
 
-            <article>
-                <h3>Informar un rescate</h3>
+                <article>
+                    <h3>Informar un rescate</h3>
 
-                <p>
-                    Utiliza el formulario para comunicar la
-                    ubicación y el estado de un animal que
-                    necesita ayuda.
-                </p>
+                    <p>
+                        Utiliza el formulario para comunicar la
+                        ubicación y el estado de un animal que
+                        necesita ayuda.
+                    </p>
 
-                <p>
-                    <a href="reportar.html">
-                        Ir al formulario de rescate
-                    </a>
-                </p>
-            </article>
+                    <p>
+                        <a href="rescates.html" class="btn btn-primario">
+                            Ir al formulario de rescate
+                        </a>
+                    </p>
+                </article>
 
-            <article>
-                <h3>Revisar el seguimiento</h3>
+                <article>
+                    <h3>Revisar el seguimiento</h3>
 
-                <p>
-                    Consulta el listado organizado de animales
-                    registrados y conoce el estado actual de
-                    cada caso.
-                </p>
+                    <p>
+                        Consulta el listado organizado de animales
+                        registrados y conoce el estado actual de
+                        cada caso.
+                    </p>
 
-                <p>
-                    <a href="rescates.html">
-                        Ver casos de rescate
-                    </a>
-                </p>
-            </article>
+                    <p>
+                        <a href="rescates.html" class="btn btn-primario">
+                            Ver casos de rescate
+                        </a>
+                    </p>
+                </article>
+            </div>
         </section>
 
         <aside aria-labelledby="recomendacion">
@@ -196,8 +194,9 @@
         </address>
 
         <p>
-            Actividad # 3.
+            Actividad # 6.
         </p>
     </footer>
 </body>
+
 </html>

@@ -1,47 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-    <meta
-        name="description"
-        content="Formulario para registrar animales rescatados."
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para registrar animales rescatados.">
+
     <title>Reportar rescate | Rescate y Adopción Animal</title>
+
+    <!-- Integracion del UI Kit y diseño responsive -->
+    <link rel="stylesheet" href="ui-kit/style.css">
 </head>
 
 <body>
+
+    <!-- ENCABEZADO -->
     <header>
-        <img
-            src="assets/img/logo-rescate-adopcion.png"
-            alt="Logotipo de Rescate y Adopción Animal"
-            width="150"
-            height="150"
-        >
+        <img src="assets/img/logo-rescate-adopcion.png" alt="Logotipo de Rescate y Adopción Animal" width="150"
+            height="150">
 
         <h1>Reportar un nuevo rescate</h1>
 
         <p>
-            Registra la información del animal encontrado para
-            facilitar la evaluación y coordinación de la ayuda.
+            Registra la información del animal encontrado
+            para facilitar la evaluación y coordinación
+            de la ayuda.
         </p>
     </header>
 
+    <!-- NAVEGACION PRINCIPAL -->
     <nav aria-label="Navegación principal">
         <ul>
             <li>
-                <a href="index.html">
-                    Inicio
-                </a>
+                <a href="index.html">Inicio</a>
             </li>
+
             <li>
                 <a href="reportar.html" aria-current="page">
                     Reportar rescate
                 </a>
             </li>
+
             <li>
                 <a href="rescates.html">
                     Casos registrados
@@ -51,27 +50,36 @@
     </nav>
 
     <main>
-        <section aria-labelledby="instrucciones">
-            <h2 id="instrucciones">Información del reporte</h2>
+
+        <!-- INFORMACION INICIAL -->
+        <section class="mensaje-informativo" aria-labelledby="instrucciones">
+
+            <h2 id="instrucciones">
+                Información del reporte
+            </h2>
 
             <p>
-                Completa los campos con información clara sobre
-                el animal y las condiciones en las que fue
-                encontrado.
+                Completa los campos con información clara
+                sobre el animal y las condiciones en las
+                que fue encontrado.
             </p>
 
             <p>
-                Los campos marcados como obligatorios deben
-                completarse antes de enviar el formulario.
+                Los campos obligatorios deben completarse
+                antes de enviar el formulario.
             </p>
         </section>
 
+        <!-- FORMULARIO PRINCIPAL -->
         <section aria-labelledby="formulario-rescate">
+
             <h2 id="formulario-rescate">
                 Formulario de ingreso
             </h2>
 
-            <form action="#" method="post">
+            <form action="#" method="post" class="formulario-rescate">
+
+                <!-- IDENTIFICACION -->
                 <fieldset>
                     <legend>Identificación del caso</legend>
 
@@ -82,15 +90,8 @@
                     </p>
 
                     <p>
-                        <input
-                            type="text"
-                            id="titulo-caso"
-                            name="titulo_caso"
-                            required
-                            minlength="3"
-                            maxlength="80"
-                            placeholder="Ejemplo: Luna del parque central"
-                        >
+                        <input type="text" id="titulo-caso" name="titulo_caso" required minlength="3" maxlength="80"
+                            placeholder="Ejemplo: Luna del parque central">
                     </p>
 
                     <p>
@@ -100,20 +101,14 @@
                     </p>
 
                     <p>
-                        <select
-                            id="categoria"
-                            name="categoria"
-                            required
-                        >
+                        <select id="categoria" name="categoria" required>
+
                             <option value="">
                                 Seleccione una categoría
                             </option>
-                            <option value="perro">
-                                Perros
-                            </option>
-                            <option value="gato">
-                                Gatos
-                            </option>
+
+                            <option value="perro">Perros</option>
+                            <option value="gato">Gatos</option>
                             <option value="fauna-silvestre">
                                 Fauna Silvestre
                             </option>
@@ -127,15 +122,11 @@
                     </p>
 
                     <p>
-                        <input
-                            type="date"
-                            id="fecha-hallazgo"
-                            name="fecha_hallazgo"
-                            required
-                        >
+                        <input type="date" id="fecha-hallazgo" name="fecha_hallazgo" required>
                     </p>
                 </fieldset>
 
+                <!-- UBICACION -->
                 <fieldset>
                     <legend>Ubicación del rescate</legend>
 
@@ -146,14 +137,8 @@
                     </p>
 
                     <p>
-                        <input
-                            type="text"
-                            id="ubicacion"
-                            name="ubicacion"
-                            required
-                            maxlength="120"
-                            placeholder="Barrio, calle o punto de referencia"
-                        >
+                        <input type="text" id="ubicacion" name="ubicacion" required maxlength="120"
+                            placeholder="Barrio, calle o referencia">
                     </p>
 
                     <p>
@@ -163,62 +148,46 @@
                     </p>
 
                     <p>
-                        <input
-                            type="text"
-                            id="ciudad"
-                            name="ciudad"
-                            required
-                            maxlength="60"
-                        >
+                        <input type="text" id="ciudad" name="ciudad" required maxlength="60">
                     </p>
                 </fieldset>
 
+                <!-- URGENCIA MEDICA -->
                 <fieldset>
                     <legend>Nivel de urgencia médica</legend>
 
                     <p>
-                        Selecciona el nivel que mejor represente
-                        el estado observado:
+                        Selecciona el nivel que mejor
+                        represente el estado observado:
                     </p>
 
-                    <p>
-                        <input
-                            type="radio"
-                            id="urgencia-alta"
-                            name="urgencia"
-                            value="alta"
-                            required
-                        >
-                        <label for="urgencia-alta">
-                            Alta
-                        </label>
-                    </p>
+                    <div class="opciones-urgencia">
 
-                    <p>
-                        <input
-                            type="radio"
-                            id="urgencia-media"
-                            name="urgencia"
-                            value="media"
-                        >
-                        <label for="urgencia-media">
-                            Media
+                        <label class="opcion-urgencia">
+                            <input type="radio" name="urgencia" value="alta" required>
+                            <span class="prioridad prioridad-alta">
+                                Alta
+                            </span>
                         </label>
-                    </p>
 
-                    <p>
-                        <input
-                            type="radio"
-                            id="urgencia-baja"
-                            name="urgencia"
-                            value="baja"
-                        >
-                        <label for="urgencia-baja">
-                            Baja
+                        <label class="opcion-urgencia">
+                            <input type="radio" name="urgencia" value="media">
+                            <span class="prioridad prioridad-media">
+                                Media
+                            </span>
                         </label>
-                    </p>
+
+                        <label class="opcion-urgencia">
+                            <input type="radio" name="urgencia" value="baja">
+                            <span class="prioridad prioridad-baja">
+                                Baja
+                            </span>
+                        </label>
+
+                    </div>
                 </fieldset>
 
+                <!-- DESCRIPCION -->
                 <fieldset>
                     <legend>Descripción del estado</legend>
 
@@ -229,19 +198,12 @@
                     </p>
 
                     <p>
-                        <textarea
-                            id="descripcion"
-                            name="descripcion"
-                            rows="8"
-                            cols="50"
-                            required
-                            minlength="20"
-                            maxlength="1000"
-                            placeholder="Explica las condiciones físicas, el comportamiento observado y cualquier riesgo presente."
-                        ></textarea>
+                        <textarea id="descripcion" name="descripcion" rows="6" required minlength="20" maxlength="1000"
+                            placeholder="Explica las condiciones físicas, el comportamiento observado y cualquier riesgo presente."></textarea>
                     </p>
                 </fieldset>
 
+                <!-- CONTACTO -->
                 <fieldset>
                     <legend>Datos de contacto</legend>
 
@@ -252,13 +214,7 @@
                     </p>
 
                     <p>
-                        <input
-                            type="text"
-                            id="nombre-reportante"
-                            name="nombre_reportante"
-                            required
-                            maxlength="80"
-                        >
+                        <input type="text" id="nombre-reportante" name="nombre_reportante" required maxlength="80">
                     </p>
 
                     <p>
@@ -268,13 +224,7 @@
                     </p>
 
                     <p>
-                        <input
-                            type="email"
-                            id="correo"
-                            name="correo"
-                            required
-                            placeholder="nombre@correo.com"
-                        >
+                        <input type="email" id="correo" name="correo" required placeholder="nombre@correo.com">
                     </p>
 
                     <p>
@@ -284,24 +234,13 @@
                     </p>
 
                     <p>
-                        <input
-                            type="tel"
-                            id="telefono"
-                            name="telefono"
-                            required
-                            pattern="[0-9]{10}"
-                            maxlength="10"
-                            placeholder="10 dígitos"
-                        >
+                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" maxlength="10"
+                            placeholder="10 dígitos">
                     </p>
 
-                    <p>
-                        <input
-                            type="checkbox"
-                            id="confirmacion"
-                            name="confirmacion"
-                            required
-                        >
+                    <p class="confirmacion">
+                        <input type="checkbox" id="confirmacion" name="confirmacion" required>
+
                         <label for="confirmacion">
                             Confirmo que la información registrada
                             corresponde a la situación observada.
@@ -309,59 +248,80 @@
                     </p>
                 </fieldset>
 
-                <p>
-                    <button type="submit">
+                <!-- BOTONES -->
+                <div class="acciones-formulario">
+
+                    <button type="submit" class="btn btn-primario">
                         Enviar reporte
                     </button>
 
-                    <button type="reset">
+                    <button type="reset" class="btn btn-secundario">
                         Limpiar formulario
                     </button>
-                </p>
+
+                </div>
             </form>
         </section>
 
+        <!-- ORIENTACION -->
         <section aria-labelledby="orientacion">
+
             <h2 id="orientacion">
                 Orientación para clasificar la urgencia
             </h2>
 
-            <article>
-                <h3>Urgencia alta</h3>
+            <div class="grid-contenido">
 
-                <p>
-                    El animal presenta heridas graves, sangrado,
-                    dificultad para respirar, inmovilidad o un
-                    peligro inmediato.
-                </p>
-            </article>
+                <article>
+                    <h3>
+                        <span class="prioridad prioridad-alta">
+                            Urgencia alta
+                        </span>
+                    </h3>
 
-            <article>
-                <h3>Urgencia media</h3>
+                    <p>
+                        El animal presenta heridas graves,
+                        sangrado, dificultad para respirar,
+                        inmovilidad o peligro inmediato.
+                    </p>
+                </article>
 
-                <p>
-                    El animal necesita atención, pero permanece
-                    estable y no se encuentra expuesto a un riesgo
-                    inmediato.
-                </p>
-            </article>
+                <article>
+                    <h3>
+                        <span class="prioridad prioridad-media">
+                            Urgencia media
+                        </span>
+                    </h3>
 
-            <article>
-                <h3>Urgencia baja</h3>
+                    <p>
+                        El animal necesita atención,
+                        pero permanece estable y no
+                        está expuesto a un riesgo inmediato.
+                    </p>
+                </article>
 
-                <p>
-                    El animal no muestra lesiones graves, pero
-                    requiere protección, seguimiento o búsqueda
-                    de un hogar responsable.
-                </p>
-            </article>
+                <article>
+                    <h3>
+                        <span class="prioridad prioridad-baja">
+                            Urgencia baja
+                        </span>
+                    </h3>
+
+                    <p>
+                        El animal requiere protección,
+                        seguimiento o búsqueda de un
+                        hogar responsable.
+                    </p>
+                </article>
+
+            </div>
         </section>
+
     </main>
 
+    <!-- PIE DE PAGINA -->
     <footer>
-        <p>
-            Sistema de Rescate y Adopción Animal
-        </p>
+        <p>Sistema de Rescate y Adopción Animal</p>
 
         <address>
             Contacto:
@@ -370,9 +330,9 @@
             </a>
         </address>
 
-        <p>
-            Actividad # 3.
-        </p>
+        <p>Actividad #6.</p>
     </footer>
+
 </body>
+
 </html>
